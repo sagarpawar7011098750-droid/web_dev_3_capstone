@@ -1,0 +1,10 @@
+import express from "express";
+import { getActiveCoupons, validateCoupon, createCoupon, toggleCoupon, deleteCoupon } from "../controllers/couponController.js";
+import { protect, requireAdmin } from "../middleware/authMiddleware.js";
+const router = express.Router();
+router.get("/active", getActiveCoupons);
+router.post("/validate", protect, validateCoupon);
+router.post("/", protect, requireAdmin, createCoupon);
+router.put("/:id/toggle", protect, requireAdmin, toggleCoupon);
+router.delete("/:id", protect, requireAdmin, deleteCoupon);
+export default router;

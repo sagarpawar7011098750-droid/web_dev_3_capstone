@@ -1,0 +1,14 @@
+import express from "express";
+import { getCart, addToCart, updateCartItem, removeCartItem, saveForLater, moveToCart, removeSavedItem, clearCart } from "../controllers/cartController.js";
+import { protect } from "../middleware/authMiddleware.js";
+const router = express.Router();
+router.use(protect);
+router.get("/", getCart);
+router.post("/add", addToCart);
+router.put("/update", updateCartItem);
+router.delete("/item/:itemId", removeCartItem);
+router.post("/save-for-later/:itemId", saveForLater);
+router.post("/move-to-cart/:savedId", moveToCart);
+router.delete("/saved/:savedId", removeSavedItem);
+router.delete("/clear", clearCart);
+export default router;

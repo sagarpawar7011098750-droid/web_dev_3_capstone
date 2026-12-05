@@ -1,0 +1,17 @@
+import express from "express";
+import { getHomeMerchandising, getAutocomplete, getProducts, getProductByIdOrSlug, checkPincode, addReview, toggleReviewHelpful, addQuestion, addAnswer, createProduct, updateProduct, deleteProduct } from "../controllers/productController.js";
+import { protect, optionalAuth, requireAdmin } from "../middleware/authMiddleware.js";
+const router = express.Router();
+router.get("/home", getHomeMerchandising);
+router.get("/autocomplete", getAutocomplete);
+router.get("/pincode/:pincode", checkPincode);
+router.get("/", getProducts);
+router.get("/:idOrSlug", optionalAuth, getProductByIdOrSlug);
+router.post("/:id/reviews", protect, addReview);
+router.post("/:id/reviews/:reviewId/helpful", protect, toggleReviewHelpful);
+router.post("/:id/questions", protect, addQuestion);
+router.post("/:id/questions/:questionId/answers", protect, addAnswer);
+router.post("/", protect, requireAdmin, createProduct);
+router.put("/:id", protect, requireAdmin, updateProduct);
+router.delete("/:id", protect, requireAdmin, deleteProduct);
+export default router;

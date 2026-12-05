@@ -1,0 +1,10 @@
+import express from "express";
+import { getAdminStats, getAllOrders, updateOrderStatus, getAllUsers } from "../controllers/adminController.js";
+import { protect, requireAdmin } from "../middleware/authMiddleware.js";
+const router = express.Router();
+router.use(protect, requireAdmin);
+router.get("/stats", getAdminStats);
+router.get("/orders", getAllOrders);
+router.put("/orders/:id/status", updateOrderStatus);
+router.get("/users", getAllUsers);
+export default router;

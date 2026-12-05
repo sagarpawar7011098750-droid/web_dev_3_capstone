@@ -1,0 +1,5 @@
+export const formatINR = (amount = 0) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(amount) || 0);
+export const formatDate = (dateStr) => dateStr ? new Date(dateStr).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—";
+export const formatDateTime = (dateStr) => dateStr ? new Date(dateStr).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
+export const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'><rect width='600' height='600' fill='#18181b'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='#34d399' font-family='sans-serif' font-size='28' font-weight='bold'>VoltKart</text></svg>`);
+export const handleImgError = (e) => { e.currentTarget.onerror = null; e.currentTarget.src = FALLBACK_IMG; };
